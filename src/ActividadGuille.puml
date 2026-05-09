@@ -1,0 +1,68 @@
+@startuml
+@startuml
+
+
+
+left to right direction
+skinparam actorStyle awesome
+
+actor Administrativo
+actor Estudiante
+
+rectangle "FuncionesEstudiante"{
+    usecase "Registrarse" as Rgs
+    usecase "Solicitarturno" as ST
+    usecase "ConsultarEstado" as CE
+    usecase "Cancelarturno" as CT
+    usecase "Notificación" as NT
+
+    rectangle "FuncionesAdministrador" {
+    usecase "VisualizarTurnospendientesyconfirmados" as VTC
+    usecase "CambiarEstadodeTurno" as CET
+
+
+
+
+    }
+}
+
+
+
+together {
+  usecase "ST"
+  usecase "CE"
+}
+
+
+together {
+    usecase "Rgs"
+
+
+}
+
+
+Estudiante--|>Usuario
+Estudiante-- "Rgs"
+Estudiante-- "ST"
+Estudiante -- "CE"
+Estudiante -- "CT"
+
+Administrativo--|>Usuario
+
+Administrativo -- "VTC"
+Administrativo -- "CET"
+
+NT--> CE: <<include>>
+
+NT--> CT: <<extend>>
+
+ST <-- NT: <<extend>>
+
+
+
+
+
+
+
+@enduml
+@enduml
